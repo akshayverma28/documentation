@@ -1,7 +1,7 @@
 ---
 id: embody-runners
 title: How to Run GitHub Actions Jobs on TestMu Embody Runners
-sidebar_label: GitHub Actions Runners
+sidebar_label: Runners Quick Start
 description: Run GitHub Actions jobs on TestMu Embody Runners, hosted Ubuntu and macOS machines. Connect GitHub, switch a job with one pull request, and see runner rates and limits.
 keywords:
   - testmu embody runners

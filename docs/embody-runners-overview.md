@@ -78,7 +78,7 @@ GitHub list price checked on 25 December 2026. Full rates are on [Runner billing
 
 ---
 
-- [**Runners setup guide**](/support/docs/embody-runners/): Connect GitHub, switch a job, run it.
+- [**Runners Quick Start**](/support/docs/embody-runners/): Connect GitHub, switch a job, run it.
 - [**Labels and sizes**](/support/docs/embody-runner-labels/): Every label, with a builder.
 - [**Migrate**](/support/docs/embody-runner-migrate/): From GitHub, your own runners or Blacksmith.
 
@@ -86,6 +86,6 @@ GitHub list price checked on 25 December 2026. Full rates are on [Runner billing
 
 ---
 
-- [GitHub Actions Runners](/support/docs/embody-runners/)
+- [Runners Quick Start](/support/docs/embody-runners/)
 - [Labels and Sizes](/support/docs/embody-runner-labels/)
 - [Migrate and Roll Back](/support/docs/embody-runner-migrate/)
