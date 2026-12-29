@@ -22,6 +22,16 @@ TestMu Embody runners are machines for GitHub Actions jobs. Each job gets a fres
 Runners are rolling out. Labels, images, credit rates and limits can change before launch.
 :::
 
+## Start in Three Steps
+
+---
+
+1. **Connect GitHub.** In the TestMu Embody dashboard, open **Runners** and select **Connect GitHub** to install the TestMu AI Cloud GitHub App on your organization.
+2. **Switch a job.** Change the job's `runs-on` label, for example from `ubuntu-latest` to `embody-2vcpu-ubuntu-2404`. The rest of the workflow stays the same.
+3. **Run it.** Push the change. The job starts on GitHub as usual, and **Runners** in the dashboard shows its steps, log and credits.
+
+For each step with screenshots, see [How to run GitHub Actions jobs on TestMu Embody Runners](/support/docs/embody-runners/).
+
 ## What Happens When a Job Starts
 
 ---

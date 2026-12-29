@@ -121,6 +121,9 @@ If a job does not run on TestMu Embody, check these:
 
 - The repository shows **Not served**: it is public or belongs to a personal account.
 - The job stays queued: you have reached your parallel job limit, or you are out of credits.
+- The job stays queued and is not on the **Runners** page: the label has a typing mistake or capitals, or `runs-on` lists other labels next to it, such as `self-hosted` or `linux`.
+
+For more causes and fixes, see [Runner troubleshooting](/support/docs/embody-runner-troubleshooting/).
 
 ## Change the Label by Hand
 
@@ -138,6 +141,55 @@ Instead of steps 4 and 5, you can edit the workflow yourself. Do steps 1 to 3 fi
 ```
 
 The label above is for a 2 vCPU Ubuntu x64 runner. For any other machine, use the **Or change one job by hand** panel on the **Embody runners** tab: pick the machine and select **Copy**.
+
+| You run on | Change it to |
+| --- | --- |
+| `ubuntu-latest`, `ubuntu-24.04` | `embody-2vcpu-ubuntu-2404` |
+| `ubuntu-24.04-arm` | `embody-2vcpu-ubuntu-2404-arm` |
+| `macos-latest`, `macos-26` | `embody-macos-latest` |
+| `windows-latest` | Keep it on GitHub. Windows runners are not offered |
+
+Use the label alone, in lower case. For every label and size, see [Labels and Sizes](/support/docs/embody-runner-labels/).
+
+## Keep a Way Back
+
+---
+
+Put the label in a repository variable. Then you can switch back without a commit.
+
+```yaml
+runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+```
+
+Set `CI_RUNNER` to `embody-2vcpu-ubuntu-2404` in the repository's Actions variables. Delete the variable and the next run goes back to GitHub's runner. To move more jobs, see [Migrate and Roll Back](/support/docs/embody-runner-migrate/).
+
+## Check the Setup From a Terminal
+
+---
+
+One command says whether you are signed in, how many credits are left, whether your organization is set up and what to do next. It only reads. It needs Node.js 22.18 or later.
+
+```bash
+npx @testmuai/embody runners setup
+```
+
+Before the first job, it prints the `runs-on` line to use. After the first job, it prints that job. Then `npx @testmuai/embody runners jobs list` lists your jobs. See the [Embody CLI Reference](/support/docs/embody-cli/).
+
+## Let Your Agent Do It
+
+---
+
+Paste this prompt into your coding agent:
+
+```text
+Move one CI job to TestMu Embody runners.
+1. Run `npx @testmuai/embody runners setup` and tell me what it says. If I am not signed in, give me the command to run myself. Never ask for my access key in the chat.
+2. If the TestMu AI Cloud GitHub App is not installed, tell me the step and wait until I say it is done.
+3. Pick one job in .github/workflows that runs often and has no deploy step. Show me a diff that changes only its runs-on line. Change nothing until I say yes.
+4. After the job runs, find it with `npx @testmuai/embody runners jobs list` and report its result, duration and credits.
+```
+
+The agent reads its rules from the `embody-runners` skill in the [TestMu Embody GitHub repository](https://github.com/LambdaTest/embody).
 
 ## Runner Rates
 
